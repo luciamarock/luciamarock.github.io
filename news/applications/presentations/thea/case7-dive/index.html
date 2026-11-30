@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Deep Dive - LIPAc Control Chaos to ACMS Workflows | STAR &amp; KPI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: #121212;
+            color: #cfd8dc;
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .page-container {
+            max-width: 920px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .header-block {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .eyebrow {
+            color: #00d2ff;
+            font-size: 0.85em;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 1.85em;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #90a4ae;
+            font-size: 1em;
+            margin: 0;
+        }
+
+        /* KPI Strip */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+
+        .kpi-card {
+            background: #1a1f24;
+            border: 1px solid rgba(0, 210, 255, 0.28);
+            border-radius: 10px;
+            padding: 16px 18px;
+            box-sizing: border-box;
+        }
+
+        .kpi-value {
+            color: #00d2ff;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            color: #eceff1;
+            font-size: 0.95em;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .kpi-detail {
+            color: #90a4ae;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        /* STAR Cards */
+        .star-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+        }
+
+        .star-card {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-left: 4px solid #00d2ff;
+            border-radius: 10px;
+            padding: 16px 22px;
+            box-sizing: border-box;
+        }
+
+        .star-tag {
+            color: #00d2ff;
+            font-weight: bold;
+            font-size: 0.9em;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .star-card p {
+            margin: 0 0 8px 0;
+            line-height: 1.55;
+            font-size: 1.02em;
+        }
+
+        .star-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .star-card ul {
+            margin: 6px 0 0 0;
+            padding-left: 20px;
+            line-height: 1.55;
+        }
+
+        .star-card li {
+            margin-bottom: 6px;
+        }
+
+        /* Before / After Architecture Box */
+        .arch-box {
+            background: #181818;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 10px;
+            padding: 18px 20px;
+            box-sizing: border-box;
+        }
+
+        .arch-title {
+            color: #00d2ff;
+            font-size: 1.05em;
+            font-weight: bold;
+            margin: 0 0 12px 0;
+            text-align: center;
+        }
+
+        .flow-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .flow-node {
+            background: #23272d;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            padding: 14px 16px;
+            min-width: 240px;
+            flex: 1;
+            box-sizing: border-box;
+        }
+
+        .flow-node.after {
+            border-color: rgba(0, 210, 255, 0.45);
+            background: #1b242c;
+        }
+
+        .flow-node strong {
+            display: block;
+            color: #ffffff;
+            font-size: 0.98em;
+            margin-bottom: 6px;
+        }
+
+        .flow-node span {
+            display: block;
+            color: #b0bec5;
+            font-size: 0.86em;
+            line-height: 1.45;
+        }
+
+        .flow-arrow {
+            color: #00d2ff;
+            font-size: 1.5em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            user-select: none;
+        }
+
+        code {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+            color: #80deea;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 10px 0 30px 0;
+            flex-wrap: wrap;
+        }
+
+        a.btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1em;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        a.btn:hover {
+            background: #00d2ff;
+            color: #000;
+        }
+
+        a.btn-primary {
+            background: rgba(0, 210, 255, 0.18);
+            border-color: #00d2ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header-block">
+            <div class="eyebrow">STAR &amp; KPI Deep Dive &bull; LIPAc / F4E</div>
+            <h1>From Unmanaged Control-Room Scripts to Governed ACMS Workflows</h1>
+            <p class="subtitle">Resolving softIOC &amp; script collisions, consolidating duplicate tools, and eliminating &ldquo;black magic&rdquo;</p>
+        </div>
+
+        <!-- KPI Summary -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-value">1 Unified Hub</div>
+                <div class="kpi-label">Controlled Workflow Execution</div>
+                <div class="kpi-detail">Replaced ad-hoc OS processes &amp; patch softIOCs with stateful ACMS workflows.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">0 &ldquo;Black Magic&rdquo;</div>
+                <div class="kpi-label">Observable &amp; Deterministic State</div>
+                <div class="kpi-detail">Operators see clear lifecycles, explicit states, and documented manuals instead of mystery actions.</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-value">Cross-Stack</div>
+                <div class="kpi-label">Python + EPICS + SQL Alignment</div>
+                <div class="kpi-detail">Bridged script runners, EPICS softIOCs, database jobs, and unified HMI controls.</div>
+            </div>
+        </div>
+
+        <!-- Before / After Transformation -->
+        <div class="arch-box">
+            <div class="arch-title">Control Center Transformation: Ad-Hoc Processes &rarr; Governed ACMS Architecture</div>
+            <div class="flow-row">
+                <div class="flow-node">
+                    <strong>Before: Fragmented &amp; Unmanaged</strong>
+                    <span>
+                        &bull; Ad-hoc scripts &amp; patch <code>softIoc</code> instances running wildly across control center machines<br>
+                        &bull; Incomplete trainee/legacy scripts &amp; SQL-embedded logic colliding with automation<br>
+                        &bull; Early PySide &ldquo;glue&rdquo; missed underlying EPICS &amp; DB interactions, causing &ldquo;black magic&rdquo; behavior
+                    </span>
+                </div>
+                <div class="flow-arrow">&rarr;</div>
+                <div class="flow-node after">
+                    <strong>After: ACMS + Unified HMI</strong>
+                    <span>
+                        &bull; Rogue/unmanaged background processes &amp; patch IOCs cleaned up and retired<br>
+                        &bull; Overlapping tools unified into governed ACMS workflows (<code>WFI</code> lifecycle: start, <code>talk</code>, stop)<br>
+                        &bull; Controllable from the unified HMI with clear logs, state visibility &amp; operator manuals
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAR Breakdown -->
+        <div class="star-grid">
+            <div class="star-card">
+                <div class="star-tag">Situation</div>
+                <p>When I arrived at <strong>LIPAc</strong>, the control center environment had accumulated a proliferation of scripts, mini-tools, and ad-hoc <code>softIoc</code> instances running across workstations, many started by different contributors (including trainees), left partially integrated, or embedded inside SQL databases.</p>
+                <p>Unattended <code>softIoc</code> processes and automated Python scripts frequently collided. Meanwhile, a colleague had started a PySide &ldquo;glue&rdquo; layer to launch scripts, but without full visibility into patch <code>softIoc</code> instances and SQL-side scripts, hidden interactions still caused unpredictable system behavior (&ldquo;black magic&rdquo;, seeing things move without knowing why).</p>
+            </div>
+
+            <div class="star-card">
+                <div class="star-tag">Task</div>
+                <p>Eliminate process collisions and hidden side effects across the control center, consolidate overlapping utilities into a single maintainable toolset, and bring all automated routines under structured, observable control compatible with the unified HMI.</p>
+            </div>
+
+            <div class="star-card">
+                <div class="star-tag">Action - My Personal Contribution</div>
+                <ul>
+                    <li><strong>Diagnosed cross-layer conflicts:</strong> Combined hands-on fluency across <strong>Python, EPICS (softIOCs/PVs), and SQL databases</strong> to trace where script execution, database logic, and ad-hoc IOCs were colliding or duplicating effort.</li>
+                    <li><strong>Cleaned up unmanaged OS processes:</strong> Removed and retired rogue/ad-hoc scripts and patch <code>softIoc</code> processes running wildly on operating systems across the control center.</li>
+                    <li><strong>Architected ACMS workflows:</strong> Created the <strong>Automatic Control and Management System (ACMS)</strong> around explicit, stateful <strong>workflows</strong>, absorbing legitimate automated scripts, IOCs, and tasks into controlled lifecycles rather than loose background processes.</li>
+                    <li><strong>Unified overlapping tools &amp; HMI integration:</strong> Merged tools performing the same job into single, cohesive programs manageable from the <strong>unified HMI</strong>, backed by clear operator manuals and transparent status/logging.</li>
+                </ul>
+            </div>
+
+            <div class="star-card">
+                <div class="star-tag">Result &amp; KPIs</div>
+                <p><strong>Operational clarity &amp; predictability:</strong> Replaced &ldquo;black magic&rdquo; side effects with deterministic workflow execution, unified HMI control, and clear operator manuals so staff know what is running, why it is running, and how to intervene safely.</p>
+                <p><strong>Measurable governance &amp; maintainability:</strong> Fewer conflicting background processes, zero duplicate tool silos, standardized lifecycle management across workflows, and faster onboarding/troubleshooting for operations teams.</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <a href="../slide-7.html" class="btn btn-primary">&larr; Back to Slide 7</a>
+            <a href="../index.html" class="btn">Presentation Index</a>
+            <a href="../slide-8.html" class="btn">Slide 8 &rarr;</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' || e.key === 'ArrowLeft') {
+                window.location.href = '../slide-7.html';
+            }
+            if (e.key === 'ArrowRight') {
+                window.location.href = '../slide-8.html';
+            }
+        });
+    </script>
+</body>
+</html>
