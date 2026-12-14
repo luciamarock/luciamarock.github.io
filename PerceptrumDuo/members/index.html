@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members - Perceptrum²</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <nav class="blog-nav" aria-label="Primary Navigation">
+    <a href="../index.html" class="logo-text">Perceptrum<span>Duo</span></a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../ecosystem/index.html">Ecosystem</a>
+      <a href="./index.html" class="active">Members</a>
+      <a href="../stories/index.html">Stories</a>
+      <a href="../press.html">Press</a>
+    </div>
+  </nav>
+
+  <main class="content-wrapper">
+    <header>
+      <h1 class="page-title">Members</h1>
+      <p class="page-subtitle">
+        The artists behind Perceptrum², individual practices, standalone works, and personal archives.
+      </p>
+    </header>
+
+    <section class="stories-grid" aria-label="Perceptrum Members">
+      <a href="./dora/index.html" class="story-card reveal-element">
+        <div class="card-content">
+          <div class="card-date">Co-Founder &amp; Artist</div>
+          <h2 class="card-title">Dora Motèque</h2>
+          <p class="card-excerpt">
+            Individual works, research, and external portfolio of Dora Motèque.
+          </p>
+          <span class="card-more">Explore profile</span>
+        </div>
+      </a>
+
+      <a href="./luciano/index.html" class="story-card reveal-element">
+        <div class="card-content">
+          <div class="card-date">Co-Founder &amp; Musician</div>
+          <h2 class="card-title">Luciano Ciamarone</h2>
+          <p class="card-excerpt">
+            Individual practice, experiments, and personal archive of Luciano Ciamarone.
+          </p>
+          <span class="card-more">Explore profile</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Perceptrum² - Dora Motèque &amp; Luciano Ciamarone</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const elements = document.querySelectorAll('.reveal-element');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('active'));
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+      elements.forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
