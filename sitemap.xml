@@ -105,30 +105,6 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/engHomepage.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/esHomepage.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/irHomepage.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/itaHomepage.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/variations/engVariations.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/variations/esVariations.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/variations/irVariations.html</loc>
-    </url>
-    <url>
-        <loc>https://luciamarock.github.io/PerceptrumDuo/content/variations/itaVariations.html</loc>
-    </url>
     
     <url>
         <loc>https://luciamarock.github.io/PerceptrumDuo/stories/</loc>
